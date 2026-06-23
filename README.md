@@ -1,24 +1,75 @@
 ## Multi-repo VS Monorepo
-- Multirepo - react-frontend, express backend, postgress-db, redis server
-- Monorepo - sigle repo > one repo can contain frontent, backend, shared utils and types etc
-example
-project
-- apps
-    -- web (fully deployed app)
-    -- api // fully deployed backend
-- packages
-    -- shared // common utils, db connection, schema
 
-**Benefits => code sharing, atomic commits, better team collab, unified cicd & tooling**
+Multi-Repo
 
-**PNPM => Performant NPM ,like npm,yarn or bun** // popular in monorepo
- - Fast
- - Disk space efficient
- - insted of duplicate is store in central place and each time take refrence symlinks
+In a multi-repository setup, each service or application has its own repository.
 
-PNPM vs NPM
+Example:
 
-pnpm-workspaces > depened on each other, import each other, share efficiently, install and run packages together
+react-frontend
+express-backend
+postgres-db
+redis-server
+
+Each repository is managed, versioned, and deployed independently.
+
+Monorepo
+
+In a monorepo setup, multiple applications and shared code live inside a single repository.
+
+Example:
+project/
+├── apps/
+│   ├── web/       # Frontend application
+│   └── api/       # Backend application
+│
+└── packages/
+    ├── shared/    # Common utilities
+    ├── db/        # Database connection logic
+    └── types/     # Shared TypeScript types
+
+## Benefits of Monorepo
+- Code Sharing – Reuse utilities, types, components, and configurations across applications.
+- Atomic Commits – Changes across frontend, backend, and shared packages can be committed together.
+- Better Team Collaboration – Easier visibility into the entire codebase.
+- Unified CI/CD – Single pipeline for testing, building, and deploying.
+- Consistent Tooling – Shared ESLint, Prettier, TypeScript, and build configurations.
+
+## PNPM
+
+PNPM (Performant NPM) is a package manager similar to npm, Yarn, and Bun, and is widely used in monorepos.
+
+- Why PNPM?
+- Fast Installation
+- Disk Space Efficient
+- Strict Dependency Management
+- Excellent Monorepo Support
+
+Instead of duplicating packages for every project, PNPM stores packages in a central content-addressable store and creates symlinks to them when needed.
+
+PNPM Workspaces
+
+pnpm-workspace.yaml enables multiple packages within a monorepo to work together.
+
+Features:
+
+- Packages can depend on each other.
+- Local packages can be imported directly.
+- Shared dependencies are managed efficiently.
+- Install dependencies once for the entire workspace.
+- Run scripts across multiple packages.
+
+## PNPM vs NPM
+
+| Feature              | PNPM                | NPM             |
+| -------------------- | ------------------- | --------------- |
+| Install Speed        | Faster              | Slower          |
+| Disk Usage           | Very Efficient      | Higher          |
+| Monorepo Support     | Excellent           | Basic           |
+| Dependency Isolation | Strict              | Less Strict     |
+| Workspace Support    | Built-in            | Supported       |
+| Package Storage      | Shared Global Store | Separate Copies |
+
 
 ## Project setup
 
